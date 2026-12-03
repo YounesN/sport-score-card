@@ -164,12 +164,6 @@ export class SportScoreCard extends LitElement {
     this.dispatchEvent(new CustomEvent("haptic", { detail: "light", bubbles: true, composed: true }));
   }
 
-  private _open(url: string | undefined, ev: Event): void {
-    if (!url) return;
-    ev.stopPropagation();
-    window.open(url, "_blank", "noopener");
-  }
-
   // ---- pieces ------------------------------------------------------------------
 
   private _logo(team: { logo?: string; color: string; abbr: string }, extra = ""): TemplateResult {
@@ -195,18 +189,12 @@ export class SportScoreCard extends LitElement {
   private _renderTeam(team: TeamView, sport: string): TemplateResult {
     return html`
       <div class="team ${team.loser ? "loser" : ""}">
-        <button
-          class="logo-btn"
-          ?disabled=${!team.url}
-          title=${team.name}
-          aria-label=${team.name}
-          @click=${(ev: Event) => this._open(team.url, ev)}
-        >
+        <div class="logo-wrap" title=${team.name}>
           ${this._logo(team)}
           ${team.possession
             ? html`<span class="poss"><ha-icon .icon=${SPORT_ICON[sport] ?? "mdi:circle-medium"}></ha-icon></span>`
             : nothing}
-        </button>
+        </div>
         <div class="team-name">${team.rank ? html`<span class="rank">${team.rank}</span>` : nothing}${team.name}</div>
         ${team.record ? html`<div class="record">${team.record}</div>` : nothing}
         ${team.dots
@@ -348,7 +336,7 @@ export class SportScoreCard extends LitElement {
               ${game.status.text ? html`<span class="pill ${game.status.kind}">${game.status.text}</span>` : nothing}
             </div>`
           : nothing}
-        <div class="body ${game.eventUrl ? "linked" : ""}" @click=${(ev: Event) => this._open(game.eventUrl, ev)}>
+        <div class="body">
           ${game.message
             ? this._renderMessage(game)
             : html`<div class="board">

@@ -114,7 +114,6 @@ function side(c: any, prefix: "team" | "opponent", out: Record<string, any>, sit
   out[`${prefix}_name`] = t.shortDisplayName ?? t.name ?? t.displayName;
   out[`${prefix}_long_name`] = t.displayName;
   out[`${prefix}_logo`] = t.logo ?? t.logos?.[0]?.href;
-  out[`${prefix}_url`] = t.links?.find((l: any) => l?.rel?.includes("clubhouse"))?.href ?? t.links?.[0]?.href;
   out[`${prefix}_colors`] = [hex(t.color), hex(t.alternateColor)].filter(Boolean);
   out[`${prefix}_homeaway`] = c.homeAway;
   out[`${prefix}_score`] = c.score === undefined ? undefined : String(typeof c.score === "object" ? (c.score.displayValue ?? c.score.value) : c.score);
@@ -145,7 +144,6 @@ export function toGameRecord(event: any, team: string, league: LeagueInfo, leagu
     league_name: leagueData?.name,
     league_logo: leagueData?.logos?.[0]?.href,
     event_name: event.name,
-    event_url: event.links?.[0]?.href,
     date: event.date ?? comp.date,
     venue: comp.venue?.fullName,
     location: [comp.venue?.address?.city, comp.venue?.address?.state ?? comp.venue?.address?.country].filter(Boolean).join(", ") || undefined,

@@ -20,7 +20,6 @@ export interface TeamView {
   possession: boolean;
   /** Timeouts left, or sets won in volleyball. */
   dots?: { filled: number; total: number };
-  url?: string;
 }
 
 export interface Segment {
@@ -64,8 +63,6 @@ export interface GameView {
   series?: string;
   /** BYE and NOT_FOUND. */
   message?: { title: string; sub: string; logo?: string; color: string; abbr: string };
-  /** ESPN's game page, opened when the scoreboard is tapped. */
-  eventUrl?: string;
 }
 
 const str = (v: unknown): string | undefined =>
@@ -141,7 +138,6 @@ function teamView(a: Record<string, any>, side: "team" | "opponent", dark: boole
     winner: !!p("winner"),
     loser: false,
     possession: !!id && str(a.possession) === id,
-    url: str(p("url")),
   };
 }
 
@@ -276,7 +272,6 @@ export function buildGame(entity: GameRecord, hass: HomeAssistant, cfg: SportSco
     live: state === "IN",
     segments: [],
     series: str(a.series_summary),
-    eventUrl: str(a.event_url),
   };
 
   switch (state) {
