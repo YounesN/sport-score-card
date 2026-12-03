@@ -1,8 +1,14 @@
 # Sport Score Card
 
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=YounesN&repository=sport-score-card&category=plugin)
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Latest release](https://img.shields.io/github/v/release/YounesN/sport-score-card)](https://github.com/YounesN/sport-score-card/releases/latest)
+[![HACS validation](https://github.com/YounesN/sport-score-card/actions/workflows/validate.yml/badge.svg)](https://github.com/YounesN/sport-score-card/actions/workflows/validate.yml)
+
 A Home Assistant dashboard card that shows live scores for your teams in a clean, iOS-style design. Pick a league and a team, and the card does the rest. You don't need an integration, a sensor or an API key.
 
-![Sport Score Card showing real games: an upcoming NFL game, a live NBA game, finished NHL and Premier League games, a bye week and team tabs, in light and dark themes](docs/preview.png)
+![Sport Score Card showing real games: an upcoming NFL game, a live NBA game, finished NHL and Premier League games, a bye week and team tabs, in light and dark themes](https://raw.githubusercontent.com/YounesN/sport-score-card/main/docs/preview.png)
 
 - Shows every game state: before the game, live, final, bye week and no game scheduled.
 - Live details for each sport: down and distance, possession and timeouts in football, bases, count and outs in baseball, shots in soccer and hockey, plus the last play and win probability.
@@ -17,13 +23,21 @@ A Home Assistant dashboard card that shows live scores for your teams in a clean
 
 ## 1. Install the card
 
-### Marketplace (recommended)
+### Marketplace (Home Assistant 2026.11 and newer, recommended)
 
-On Home Assistant 2026.11 and newer, go to **Settings → Marketplace**, select **Add from link**, enter `https://github.com/YounesN/sport-score-card`, then install **Sport Score Card** and reload your browser.
+1. Select the **Open your Home Assistant instance** button at the top of this page. It opens this repository in your Marketplace.
 
-### HACS
+   Or add it yourself: go to **Settings → Marketplace**, select **Add from link** in the upper-right corner, enter `YounesN/sport-score-card` under **GitHub link**, and select **Add**. If you're asked for a type, choose **Dashboard**.
+2. Open **Sport Score Card** and select **Install**, then **Install** again.
+3. Reload your browser. The Marketplace adds the card to your dashboard resources for you.
 
-Open **HACS → ⋮ → Custom repositories**, add `https://github.com/YounesN/sport-score-card` with type **Dashboard**, then search for **Sport Score Card**, download it and reload your browser.
+Adding repositories from a link needs your GitHub account connected to the Marketplace. Updates appear in the Marketplace like any other.
+
+### HACS (Home Assistant 2026.10 and older)
+
+1. Open **HACS**, select **⋮ → Custom repositories**, enter `https://github.com/YounesN/sport-score-card`, choose the type **Dashboard**, and select **Add**.
+2. Search for **Sport Score Card**, open it and select **Download**.
+3. Reload your browser.
 
 ### Manual
 
