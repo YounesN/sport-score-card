@@ -1,11 +1,11 @@
 import { LitElement, css, html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { LEAGUES } from "./espn";
+import { LEAGUES, teamOptions } from "./espn";
 import type { HomeAssistant, SportScoreCardConfig, TeamConfig } from "./types";
 
 const LABELS: Record<string, string> = {
   league: "League",
-  team: "Team abbreviation (e.g. DET)",
+  team: "Team",
   name: "Tab name (optional)",
   title: "Title (optional)",
   home_side: "Home team side",
@@ -21,25 +21,26 @@ const LABELS: Record<string, string> = {
 /** Options that are on unless turned off; only `false` is written to the config. */
 const TOGGLES = ["show_header", "show_rank", "show_timeouts", "show_last_play", "show_venue", "show_odds", "follow_live"] as const;
 
-const TEAM_SCHEMA = [
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      {
-        name: "league",
-        selector: {
-          select: {
-            mode: "dropdown",
-            custom_value: true,
-            options: Object.entries(LEAGUES).map(([value, l]) => ({ value, label: l.name ?? value })),
-          },
-        },
-      },
-      { name: "team", selector: { text: {} } },
-    ],
-  },
-];
+const LEAGUE_OPTIONS = Object.entries(LEAGUES).map(([value, l]) => ({ value, label: l.name ?? value }));
+
+/** League and team pickers for one team. The team list comes from ESPN once the league is known. */
+function teamSchema(teams: Array<{ value: string; label: string }> | undefined, current: string) {
+  const options = teams ? [...teams] : [];
+  // Keep a team typed in YAML that ESPN's list doesn't have, so it isn't lost.
+  if (current && !options.some((o) => o.value === current)) options.unshift({ value: current, label: current });
+  return [
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "league", selector: { select: { mode: "dropdown", custom_value: true, options: LEAGUE_OPTIONS } } },
+        teams
+          ? { name: "team", selector: { select: { mode: "dropdown", custom_value: true, options } } }
+          : { name: "team", selector: { text: {} } },
+      ],
+    },
+  ];
+}
 
 /**
  * Loads Home Assistant's form elements, which are only defined once a
@@ -60,6 +61,9 @@ export class SportScoreCardEditor extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   @state() private _config?: SportScoreCardConfig;
   @state() private _ready = false;
+  /** Team lists by league, loaded from ESPN when a league is picked. */
+  @state() private _teamLists: Record<string, Array<{ value: string; label: string }>> = {};
+  private _loading = new Set<string>();
 
   public setConfig(config: SportScoreCardConfig): void {
     this._config = { ...config };
@@ -95,8 +99,28 @@ export class SportScoreCardEditor extends LitElement {
   }
 
   private _changeTeam(index: number, value: Partial<TeamConfig>): void {
-    const teams = this._teams.map((t, i) => (i === index ? { ...t, ...value, team: (value.team ?? t.team).toUpperCase() } : t));
+    const teams = this._teams.map((t, i) => {
+      if (i !== index) return t;
+      // A new league means the old team doesn't belong to it.
+      const team = value.league && value.league !== t.league ? "" : (value.team ?? t.team);
+      return { ...t, ...value, team: team.toUpperCase() };
+    });
     this._setTeams(teams);
+  }
+
+  private _teamList(league: string): Array<{ value: string; label: string }> | undefined {
+    const key = league.trim().toLowerCase();
+    if (!key) return undefined;
+    if (!this._teamLists[key] && !this._loading.has(key)) {
+      this._loading.add(key);
+      teamOptions(key)
+        .then((list) => {
+          if (list.length) this._teamLists = { ...this._teamLists, [key]: list };
+        })
+        .catch(() => undefined) // unknown league or no network: the team stays a text field
+        .finally(() => this._loading.delete(key));
+    }
+    return this._teamLists[key];
   }
 
   private _changeOptions(value: Record<string, any>): void {
@@ -140,7 +164,7 @@ export class SportScoreCardEditor extends LitElement {
             <ha-form
               .hass=${this.hass}
               .data=${t}
-              .schema=${TEAM_SCHEMA}
+              .schema=${teamSchema(this._teamList(t.league), t.team)}
               .computeLabel=${(s: { name: string }) => LABELS[s.name] ?? s.name}
               @value-changed=${(ev: CustomEvent) => this._changeTeam(i, ev.detail.value)}
             ></ha-form>
@@ -161,7 +185,7 @@ export class SportScoreCardEditor extends LitElement {
         @value-changed=${(ev: CustomEvent) => this._changeOptions(ev.detail.value)}
       ></ha-form>
       <p class="hint">
-        Use the team's abbreviation as ESPN shows it. Any ESPN league works too: type its path, such as
+        Pick a league, then a team. For a league that isn't listed, type its ESPN path, such as
         <code>soccer/ned.1</code>.
       </p>
     `;
