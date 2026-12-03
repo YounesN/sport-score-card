@@ -190,6 +190,25 @@ function relative(ms: number): string | undefined {
   return fmt.format(Math.round(hours / 24), "day");
 }
 
+/**
+ * The team's ESPN page, which lists its next game. US leagues accept the
+ * abbreviation in the URL; soccer leagues only accept the team's number, so
+ * look that up in the league's team list first.
+ */
+async function teamPage(league: LeagueInfo, team: string): Promise<any> {
+  const page = (id: string) =>
+    getJson(`${API}/${league.path}/teams/${encodeURIComponent(id)}`, 30 * 60_000)
+      .then((d) => d?.team)
+      .catch(() => undefined);
+  const direct = await page(team.toLowerCase());
+  if (direct?.id) return direct;
+  const list = await getJson(`${API}/${league.path}/teams?limit=1000`, 24 * 3600_000).catch(() => undefined);
+  const match = (list?.sports?.[0]?.leagues?.[0]?.teams ?? [])
+    .map((entry: any) => entry?.team)
+    .find((t: any) => teamMatches({ team: t }, team));
+  return match?.id ? page(String(match.id)) : undefined;
+}
+
 /** The game to show for a team right now. */
 export async function fetchGame(leagueName: string, team: string, live: boolean): Promise<GameRecord> {
   const league = resolveLeague(leagueName);
@@ -217,8 +236,7 @@ export async function fetchGame(leagueName: string, team: string, live: boolean)
   }
 
   // 2. Otherwise ask the team page for its next game, then read that day's scoreboard for the details.
-  const info = await getJson(`${API}/${league.path}/teams/${encodeURIComponent(team.toLowerCase())}`, 30 * 60_000).catch(() => undefined);
-  const t = info?.team;
+  const t = await teamPage(league, team);
   const next = t?.nextEvent?.[0];
   if (next?.date) {
     const day = await getJson(scoreboardUrl(league, espnDay(next.date)), maxAge).catch(() => undefined);
