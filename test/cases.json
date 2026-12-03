@@ -1,0 +1,73 @@
+[
+ {
+  "label": "NFL \u00b7 Lions",
+  "config": {
+   "league": "nfl",
+   "team": "DET"
+  }
+ },
+ {
+  "label": "NBA \u00b7 Clippers",
+  "config": {
+   "league": "nba",
+   "team": "LAC"
+  }
+ },
+ {
+  "label": "NHL \u00b7 Jets",
+  "config": {
+   "league": "nhl",
+   "team": "WPG"
+  }
+ },
+ {
+  "label": "EPL \u00b7 Arsenal",
+  "dark": true,
+  "config": {
+   "league": "epl",
+   "team": "ARS"
+  }
+ },
+ {
+  "label": "NFL \u00b7 Colts",
+  "dark": true,
+  "config": {
+   "league": "nfl",
+   "team": "IND"
+  }
+ },
+ {
+  "label": "MLB \u00b7 Tigers",
+  "config": {
+   "league": "mlb",
+   "team": "DET"
+  }
+ },
+ {
+  "label": "Several teams",
+  "config": {
+   "teams": [
+    {
+     "league": "nfl",
+     "team": "DET"
+    },
+    {
+     "league": "nba",
+     "team": "LAC"
+    },
+    {
+     "league": "epl",
+     "team": "ARS"
+    }
+   ]
+  }
+ },
+ {
+  "label": "NCAAF \u00b7 Michigan",
+  "dark": true,
+  "config": {
+   "league": "ncaaf",
+   "team": "MICH"
+  }
+ }
+]
