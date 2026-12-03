@@ -34,7 +34,7 @@ Open **HACS → ⋮ → Custom repositories**, add `https://github.com/YounesN/s
 
 ## 2. Add the card to a dashboard
 
-Edit a dashboard, click **+ Add card**, search for **Sport Score Card**, then pick a league and type your team's abbreviation. Or add a **Manual** card with:
+Edit a dashboard, click **+ Add card**, search for **Sport Score Card**, then pick a league and your team from the dropdowns. Or add a **Manual** card with:
 
 ```yaml
 type: custom:sport-score-card
@@ -42,7 +42,7 @@ league: nfl
 team: DET
 ```
 
-The abbreviation is the one ESPN uses, such as `DET`, `GB`, `LAL` or `ARS`. It's on the team's page on espn.com and in ESPN's scoreboards.
+In YAML, `team` is the abbreviation ESPN uses, such as `DET`, `GB`, `LAL` or `ARS`. The editor's team dropdown shows each team's abbreviation next to its name.
 
 ---
 
