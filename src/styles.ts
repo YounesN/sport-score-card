@@ -25,9 +25,6 @@ export const cardStyles = css`
     display: inline-flex;
     pointer-events: none;
   }
-  .body.linked {
-    cursor: pointer;
-  }
   .loading {
     color: var(--ssc-sub);
     font-size: 0.9em;
@@ -79,8 +76,7 @@ export const cardStyles = css`
     color: var(--ssc-ink);
     box-shadow: 0 1px 4px color-mix(in srgb, #000 18%, transparent);
   }
-  .tab:focus-visible,
-  .logo-btn:focus-visible {
+  .tab:focus-visible {
     outline: 2px solid var(--ssc-accent);
     outline-offset: 2px;
   }
@@ -166,20 +162,8 @@ export const cardStyles = css`
     min-width: 0;
     text-align: center;
   }
-  .logo-btn {
+  .logo-wrap {
     position: relative;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .logo-btn[disabled] {
-    cursor: inherit;
-  }
-  .logo-btn:active:not([disabled]) .logo {
-    transform: scale(0.92);
-    transition-duration: 0.08s;
   }
   /* Team logos sit in app-icon tiles, like the remote's app launchers. */
   .logo {

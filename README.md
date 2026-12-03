@@ -96,11 +96,6 @@ teams:
 
 Each team gets a tab with its logo, and a red dot marks a team that's playing now. `name` changes the text on a tab.
 
-### What tapping does
-
-- Tap a team's logo to open its page on ESPN.
-- Tap anywhere else on the scoreboard to open the game on ESPN.
-
 ### What each sport shows
 
 | Sport | Before the game | During the game | After the game |
