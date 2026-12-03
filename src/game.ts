@@ -111,12 +111,13 @@ export function formatTime(date: Date, hass: HomeAssistant): string {
 
 // ---- teams -------------------------------------------------------------------
 
-function logoUrl(raw: string | undefined, dark: boolean): string | undefined {
+/** Logos always sit on a dark tile, so use ESPN's versions made for dark backgrounds. */
+function logoUrl(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
-  return dark ? raw.replace("/500/", "/500-dark/") : raw;
+  return raw.replace("/500/", "/500-dark/");
 }
 
-function teamView(a: Record<string, any>, side: "team" | "opponent", dark: boolean, cfg: SportScoreCardConfig): TeamView {
+function teamView(a: Record<string, any>, side: "team" | "opponent", cfg: SportScoreCardConfig): TeamView {
   const p = (key: string) => a[`${side}_${key}`];
   const homeaway = p("homeaway");
   // The home team uses its main color and the away team its
@@ -130,7 +131,7 @@ function teamView(a: Record<string, any>, side: "team" | "opponent", dark: boole
   return {
     name,
     abbr: str(p("abbr")) ?? name.slice(0, 3).toUpperCase(),
-    logo: logoUrl(str(p("logo")), dark),
+    logo: logoUrl(str(p("logo"))),
     color: color(picked, fallback),
     record: str(p("record")),
     rank: cfg.show_rank !== false && rank > 0 && rank < 99 ? String(rank) : undefined,
@@ -250,14 +251,13 @@ export function buildGame(entity: GameRecord, hass: HomeAssistant, cfg: SportSco
   const a = entity.attributes;
   const state = entity.state as GameState;
   const sport = a.sport && (START_TERM[a.sport] || a.sport === "cricket") ? String(a.sport) : "default";
-  const dark = !!hass.themes?.darkMode;
 
   // Your team on the left, unless home_side says where the home team goes.
   const homeSide = cfg.home_side;
   const swap = (homeSide === "right" && a.team_homeaway === "home") || (homeSide === "left" && a.opponent_homeaway === "home");
   const left = swap ? "opponent" : "team";
-  const team = teamView(a, "team", dark, cfg);
-  const opponent = teamView(a, "opponent", dark, cfg);
+  const team = teamView(a, "team", cfg);
+  const opponent = teamView(a, "opponent", cfg);
   const teams: [TeamView, TeamView] = swap ? [opponent, team] : [team, opponent];
 
   const date = a.date ? new Date(a.date) : undefined;
@@ -311,7 +311,7 @@ export function buildGame(entity: GameRecord, hass: HomeAssistant, cfg: SportSco
       view.message = {
         title: str(a.team_name) ?? str(a.team_abbr) ?? "",
         sub: T.noUpcoming,
-        logo: logoUrl(str(a.team_logo) ?? str(a.league_logo), dark),
+        logo: logoUrl(str(a.team_logo) ?? str(a.league_logo)),
         color: color(Array.isArray(a.team_colors) ? a.team_colors[0] : undefined, "#8e8e93"),
         abbr: str(a.team_abbr) ?? str(a.league) ?? "",
       };
