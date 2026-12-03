@@ -115,7 +115,6 @@ The card follows your theme. To fine-tune it, set these CSS variables in your th
 | Variable | Default | Effect |
 | --- | --- | --- |
 | `--ssc-logo-size` | `64px` | Size of team logos |
-| `--ssc-logo-bg` | `#1c1c1e` (`#2c2c2e` in dark themes) | Tile behind team logos |
 | `--ssc-red` | `#ff3b30` | Live pill and clock color |
 | `--ssc-accent` | theme primary color | Focus outlines |
 

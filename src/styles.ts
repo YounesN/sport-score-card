@@ -175,20 +175,26 @@ export const cardStyles = css`
     justify-content: center;
     position: relative;
     overflow: hidden;
-    /* A plain dark tile for every team, in light and dark themes. */
-    background: var(--ssc-logo-bg, #1c1c1e);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, #fff 22%, transparent), transparent 60%),
+      var(--team-color);
     color: #fff;
-    box-shadow: 0 1px 3px color-mix(in srgb, #000 25%, transparent);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, #000 18%, transparent),
+      0 6px 14px -5px color-mix(in srgb, #000 45%, transparent);
     transition: transform 0.25s var(--ssc-ease), filter 0.2s ease, opacity 0.2s ease;
   }
-  /* In a dark theme, lift the tile a little off the card so it doesn't disappear. */
-  :host(.dark) .logo {
-    background: var(--ssc-logo-bg, #2c2c2e);
+  /* With a real logo the tile is a soft tint of the team color, so the logo stays readable. */
+  .logo.has-image {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, #fff 30%, transparent), transparent 70%),
+      color-mix(in srgb, var(--team-color) 16%, var(--ssc-bg));
   }
   .logo img {
     width: 74%;
     height: 74%;
     object-fit: contain;
+    filter: drop-shadow(0 1px 1px color-mix(in srgb, #000 15%, transparent));
   }
   .logo .abbr {
     font-weight: 800;

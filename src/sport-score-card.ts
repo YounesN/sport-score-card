@@ -153,7 +153,6 @@ export class SportScoreCard extends LitElement {
   }
 
   protected willUpdate(): void {
-    this.classList.toggle("dark", !!this.hass?.themes?.darkMode);
     // With several teams, show one that is playing until the user picks a tab.
     if (this._picked || this._teams.length < 2 || this._config?.follow_live === false) return;
     if (this._record(this._team)?.state === "IN") return;
