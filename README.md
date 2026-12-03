@@ -2,7 +2,7 @@
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=YounesN&repository=sport-score-card&category=plugin)
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Latest release](https://img.shields.io/github/v/release/YounesN/sport-score-card)](https://github.com/YounesN/sport-score-card/releases/latest)
 [![HACS validation](https://github.com/YounesN/sport-score-card/actions/workflows/validate.yml/badge.svg)](https://github.com/YounesN/sport-score-card/actions/workflows/validate.yml)
 
@@ -25,19 +25,31 @@ A Home Assistant dashboard card that shows live scores for your teams in a clean
 
 ### Marketplace (Home Assistant 2026.11 and newer, recommended)
 
-1. Select the **Open your Home Assistant instance** button at the top of this page. It opens this repository in your Marketplace.
-
-   Or add it yourself: go to **Settings → Marketplace**, select **Add from link** in the upper-right corner, enter `YounesN/sport-score-card` under **GitHub link**, and select **Add**. If you're asked for a type, choose **Dashboard**.
+1. Go to **Settings → Marketplace** and search for **Sport Score Card**. Or select the **Open your Home Assistant instance** button at the top of this page to go straight to it.
 2. Open **Sport Score Card** and select **Install**, then **Install** again.
 3. Reload your browser. The Marketplace adds the card to your dashboard resources for you.
 
-Adding repositories from a link needs your GitHub account connected to the Marketplace. Updates appear in the Marketplace like any other.
+Updates appear in the Marketplace like any other.
+
+<details>
+<summary>Sport Score Card doesn't show up in the search</summary>
+
+Add it from its GitHub link: in **Settings → Marketplace**, select **Add from link** in the upper-right corner, enter `YounesN/sport-score-card` under **GitHub link**, and select **Add**. If you're asked for a type, choose **Dashboard**. Adding from a link needs your GitHub account connected to the Marketplace.
+
+</details>
 
 ### HACS (Home Assistant 2026.10 and older)
 
-1. Open **HACS**, select **⋮ → Custom repositories**, enter `https://github.com/YounesN/sport-score-card`, choose the type **Dashboard**, and select **Add**.
-2. Search for **Sport Score Card**, open it and select **Download**.
+1. Open **HACS** and search for **Sport Score Card**.
+2. Open it and select **Download**.
 3. Reload your browser.
+
+<details>
+<summary>Sport Score Card doesn't show up in the search</summary>
+
+Select **⋮ → Custom repositories**, enter `https://github.com/YounesN/sport-score-card`, choose the type **Dashboard**, and select **Add**. Then search again.
+
+</details>
 
 ### Manual
 
